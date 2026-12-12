@@ -3,7 +3,7 @@
 export const site = {
   name: "Tanja's bageri",
   tagline: "Hemlagad balkanmat",
-  intro: "Beställ i god tid inför alla dina firanden och speciella tillfällen! ❤️",
+  intro: "Beställ i god tid inför alla dina firanden och speciella tillfällen!", // a red heart is added after it on the page
 
   // Phone number shown on the page and used for calls/SMS orders.
   phoneDisplay: "076 289 82 50",

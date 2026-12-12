@@ -1,14 +1,25 @@
 import { useMemo, useState } from "react";
 import { menu } from "./data/menu";
+import { gallery } from "./data/gallery";
 import Hero from "./components/Hero";
+import Marquee from "./components/Marquee";
 import MenuSection from "./components/MenuSection";
+import InstagramSlider from "./components/InstagramSlider";
 import Gallery from "./components/Gallery";
 import OrderForm from "./components/OrderForm";
 import Footer from "./components/Footer";
+import Reveal from "./components/Reveal";
+import { BunDoodle, CakeDoodle, WheatDoodle } from "./components/Doodles";
 
 export type Cart = Record<string, number>;
 
 const allItems = menu.flatMap((c) => c.items);
+
+const features = [
+  { icon: <BunDoodle size={46} />, text: "Hembakat med kärlek" },
+  { icon: <WheatDoodle size={46} />, text: "Recept från Balkan" },
+  { icon: <CakeDoodle size={46} />, text: "Till fester & högtider" },
+];
 
 export default function App() {
   const [cart, setCart] = useState<Cart>({});
@@ -32,21 +43,58 @@ export default function App() {
 
   return (
     <>
-      <Hero />
-      <main>
-        <section id="meny" className="section">
-          <h2 className="section-title">Meny</h2>
-          <p className="section-lead">Tryck på + för att lägga till i din beställning.</p>
-          {menu.map((category) => (
-            <MenuSection key={category.id} category={category} cart={cart} onChange={changeQty} />
-          ))}
-        </section>
+      <div className="paper">
+        <Hero />
+        <Marquee />
 
-        <Gallery />
+        <main>
+          <Reveal>
+            <ul className="features">
+              {features.map((f) => (
+                <li key={f.text}>
+                  {f.icon}
+                  <span>{f.text}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
 
-        <OrderForm lines={lines} total={total} onChange={changeQty} onClear={() => setCart({})} />
-      </main>
-      <Footer />
+          <section id="meny" className="section">
+            <h2 className="section-title">Erbjudan / Ponuda</h2>
+            <p className="section-lead">
+              Tryck på + för att lägga till i din beställning.
+            </p>
+            {menu.map((category, i) => (
+              <Reveal key={category.id} delay={i * 60}>
+                <MenuSection
+                  category={category}
+                  cart={cart}
+                  onChange={changeQty}
+                />
+              </Reveal>
+            ))}
+          </section>
+
+          <section id="instagram" className="section">
+            <WheatDoodle className="section-doodle" size={56} />
+            <h2 className="section-title">Från vårt kök</h2>
+            <p className="section-lead">Senaste nytt från Instagram</p>
+            <Reveal>
+              <InstagramSlider />
+            </Reveal>
+            {gallery.length > 0 && <Gallery />}
+          </section>
+
+          <OrderForm
+            lines={lines}
+            total={total}
+            onChange={changeQty}
+            onClear={() => setCart({})}
+          />
+        </main>
+
+        <Footer />
+      </div>
 
       {count > 0 && (
         <a href="#bestall" className="order-bar">

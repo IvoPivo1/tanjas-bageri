@@ -13,16 +13,34 @@ type Props = {
   onClear: () => void;
 };
 
+// Orders must be placed at least this many days ahead.
+const DAYS_AHEAD = 7;
+
+// Today + DAYS_AHEAD in the visitor's local time, as "YYYY-MM-DD" (the format date inputs use).
+function earliestDate(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + DAYS_AHEAD);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+// "2026-12-19" → "lördag 19 december"
+const prettyDate = (iso: string) =>
+  new Date(`${iso}T12:00`).toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "long" });
+
 export default function OrderForm({ lines, total, onChange, onClear }: Props) {
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [note, setNote] = useState("");
 
+  const minDate = earliestDate();
+  const tooEarly = date !== "" && date < minDate;
+
   const message = [
     `Hej Tanja! Jag vill beställa:`,
     ...lines.map((l) => `- ${l.item.name}: ${l.qty} ${l.item.unit} (${l.item.price * l.qty} kr)`),
     `Totalt: ${total} kr`,
-    date && `Önskat datum: ${date}`,
+    date && `Önskat datum: ${prettyDate(date)}`,
     note && `Övrigt: ${note}`,
     name && `Hälsningar, ${name}`,
   ]
@@ -63,7 +81,20 @@ export default function OrderForm({ lines, total, onChange, onClear }: Props) {
           </label>
           <label className="field">
             Önskat datum
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            <input
+              type="date"
+              value={date}
+              min={minDate}
+              onChange={(e) => setDate(e.target.value)}
+              aria-invalid={tooEarly}
+            />
+            {tooEarly ? (
+              <span className="field-error">
+                Beställ minst en vecka i förväg – välj {prettyDate(minDate)} eller senare.
+              </span>
+            ) : (
+              <span className="field-hint">Tidigast {prettyDate(minDate)} (minst en vecka i förväg)</span>
+            )}
           </label>
           <label className="field">
             Övrigt (t.ex. blandning, allergier)
@@ -71,7 +102,12 @@ export default function OrderForm({ lines, total, onChange, onClear }: Props) {
           </label>
 
           <div className="links">
-            <a className="link-btn primary" href={smsHref}>
+            <a
+              className="link-btn primary"
+              href={smsHref}
+              aria-disabled={tooEarly}
+              onClick={(e) => tooEarly && e.preventDefault()}
+            >
               <SmsIcon /> Skicka beställning via SMS
             </a>
             <a className="link-btn" href={`tel:${site.phoneE164}`}>
