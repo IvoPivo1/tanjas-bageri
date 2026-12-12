@@ -21,7 +21,7 @@ export const menu: MenuCategory[] = [
     title: "Salta bakverk",
     subtitle: "Slana peciva",
     items: [
-      { id: "kiflice", name: "Kiflice", description: "Små mjuka bullar, ca 25–27 st per kg", price: 300, unit: "kg" },
+      { id: "kiflice", name: "Kiflice", description: "Små mjuka bullar, ca 25–27 st per kg", price: 400, unit: "kg" },
       { id: "grickalice", name: "Slane grickalice sa sirom", description: "Salta tilltugg med ost – blanda som du vill", price: 350, unit: "kg" },
       { id: "rolate", name: "Slane rolate", description: "Salt rulltårta", price: 350, unit: "st" },
       { id: "rolat-kore", name: "Slani rolat sa gotovim korama", description: "Salt rulle på färdiga degplattor", price: 350, unit: "st" },
@@ -45,9 +45,9 @@ export const menu: MenuCategory[] = [
     title: "Desserter",
     subtitle: "Kolači",
     items: [
-      { id: "baklava", name: "Baklava", price: 200, unit: "kg" },
+      { id: "baklava", name: "Baklava", price: 250, unit: "kg" },
       { id: "ekleri", name: "Ekleri", description: "Små éclairer", price: 400, unit: "kg" },
-      { id: "sitni", name: "Sitni kolači", description: "Småkakor – blanda som du vill", price: 350, unit: "kg" },
+      { id: "sitni", name: "Sitni kolači", description: "Småkakor – blanda som du vill", price: 400, unit: "kg" },
       { id: "orah-stangle", name: "Orah štangle", description: "Valnötsstänger", price: 400, unit: "kg" },
       { id: "coko-orah", name: "Čoko-orah tortice", description: "Små choklad- och valnötstårtor", price: 400, unit: "kg" },
       { id: "oblanda", name: "Dvobojna oblanda", description: "Tvåfärgad rånkaka", price: 400, unit: "kg" },

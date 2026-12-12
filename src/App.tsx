@@ -9,6 +9,7 @@ import Gallery from "./components/Gallery";
 import OrderForm from "./components/OrderForm";
 import Footer from "./components/Footer";
 import Reveal from "./components/Reveal";
+import InAppBanner from "./components/InAppBanner";
 import { BunDoodle, CakeDoodle, WheatDoodle } from "./components/Doodles";
 
 export type Cart = Record<string, number>;
@@ -44,6 +45,7 @@ export default function App() {
   return (
     <>
       <div className="paper">
+        <InAppBanner />
         <Hero />
         <Marquee />
 
