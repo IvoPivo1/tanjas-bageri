@@ -21,11 +21,10 @@ export const menu: MenuCategory[] = [
     title: "Salta bakverk",
     subtitle: "Slana peciva",
     items: [
-      { id: "kiflice", name: "Kiflice", description: "Små mjuka bullar, ca 25–27 st per kg", price: 400, unit: "kg" },
+      { id: "kiflice", name: "Kiflice", description: "Små mjuka bullar, ca 25–27 st per kg", price: 300, unit: "kg" },
       { id: "grickalice", name: "Slane grickalice sa sirom", description: "Salta tilltugg med ost – blanda som du vill", price: 350, unit: "kg" },
       { id: "rolate", name: "Slane rolate", description: "Salt rulltårta", price: 350, unit: "st" },
       { id: "rolat-kore", name: "Slani rolat sa gotovim korama", description: "Salt rulle på färdiga degplattor", price: 350, unit: "st" },
-      { id: "predjela", name: "Slana predjela", description: "Salta förrätter – välj själv", price: 450, unit: "kg" },
       { id: "pogaca", name: "Pogača", description: "Traditionellt balkanbröd", price: 350, unit: "st" },
     ],
   },
@@ -45,7 +44,7 @@ export const menu: MenuCategory[] = [
     title: "Desserter",
     subtitle: "Kolači",
     items: [
-      { id: "baklava", name: "Baklava", price: 250, unit: "kg" },
+      { id: "baklava", name: "Baklava", price: 350, unit: "kg" },
       { id: "ekleri", name: "Ekleri", description: "Små éclairer", price: 400, unit: "kg" },
       { id: "sitni", name: "Sitni kolači", description: "Småkakor – blanda som du vill", price: 400, unit: "kg" },
       { id: "orah-stangle", name: "Orah štangle", description: "Valnötsstänger", price: 400, unit: "kg" },
@@ -53,7 +52,7 @@ export const menu: MenuCategory[] = [
       { id: "oblanda", name: "Dvobojna oblanda", description: "Tvåfärgad rånkaka", price: 400, unit: "kg" },
       { id: "cupavci", name: "Čupavci", description: "Kokosrutor med choklad", price: 400, unit: "kg" },
       { id: "rafaelo", name: "Rafaelo kocke", description: "Kokosrutor", price: 400, unit: "kg" },
-      { id: "vanilice", name: "Vanilice", description: "Vaniljkakor med sylt", price: 400, unit: "kg" },
+      { id: "vanilice", name: "Vanilice", description: "Vaniljkakor med sylt", price: 300, unit: "kg" },
     ],
   },
 ];
