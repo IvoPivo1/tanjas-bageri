@@ -50,10 +50,9 @@ export const menu: MenuCategory[] = [
       { id: "sitni", name: "Sitni kolači", description: "Småkakor – blanda som du vill", price: 400, unit: "kg" },
       { id: "orah-stangle", name: "Orah štangle", description: "Valnötsstänger", price: 400, unit: "kg" },
       { id: "coko-orah", name: "Čoko-orah tortice", description: "Små choklad- och valnötstårtor", price: 400, unit: "kg" },
-      { id: "oblanda", name: "Dvobojna oblanda", description: "Tvåfärgad rånkaka", price: 400, unit: "kg" },
       { id: "cupavci", name: "Čupavci", description: "Kokosrutor med choklad", price: 400, unit: "kg" },
       { id: "rafaelo", name: "Rafaelo kocke", description: "Kokosrutor", price: 400, unit: "kg" },
-      { id: "vanilice", name: "Vanilice", description: "Vaniljkakor med sylt", price: 400, unit: "kg" },
+      { id: "vanilice", name: "Vanilice", description: "Vaniljkakor med sylt", price: 350, unit: "kg" },
     ],
   },
 ];

@@ -1,13 +1,22 @@
 import { site } from "../data/site";
 import { FacebookIcon, InstagramIcon, PhoneIcon, SmsIcon } from "./Icons";
-import { BunDoodle, CakeDoodle } from "./Doodles";
+import { BunDoodle, CakeDoodle, StarDoodle, TreeDoodle } from "./Doodles";
 import Heart from "./Heart";
 
 export default function Hero() {
   return (
     <header className="hero">
-      <CakeDoodle className="doodle d-cake" size={78} />
-      <BunDoodle className="doodle d-bun" size={78} />
+      {site.christmas ? (
+        <>
+          <TreeDoodle className="doodle d-cake" size={78} />
+          <StarDoodle className="doodle d-bun" size={74} />
+        </>
+      ) : (
+        <>
+          <CakeDoodle className="doodle d-cake" size={78} />
+          <BunDoodle className="doodle d-bun" size={78} />
+        </>
+      )}
 
       <h1 className="hand-title">{site.name}</h1>
       <div className="logo-wrap">
@@ -19,6 +28,11 @@ export default function Hero() {
       </p>
 
       <nav className="links" aria-label="Kontakt och sociala medier">
+        {site.christmas && (
+          <a className="link-btn xmas-btn" href="#jul">
+            <img src="/christmas/star.webp" alt="" width={30} height={34} /> Julkakor – 30 st för 350 kr
+          </a>
+        )}
         <a className="link-btn primary" href="#meny">
           Se menyn &amp; beställ
         </a>

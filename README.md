@@ -18,6 +18,8 @@ npm run build    # production build into dist/
 | Menu items and prices | `src/data/menu.ts` |
 | Pictures and videos | Put files in `public/gallery/`, then list them in `src/data/gallery.ts` |
 | Logo | `public/logo.png` |
+| Christmas cookie box (price, pictures) | `src/data/christmas.ts`, pictures in `public/christmas/` |
+| Turn the Christmas look on/off | `christmas: true/false` in `src/data/site.ts` |
 | Colors and layout | `src/index.css` |
 
 ## Deploy to Vercel

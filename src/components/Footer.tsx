@@ -1,12 +1,21 @@
 import { site } from "../data/site";
-import { BunDoodle, CakeDoodle } from "./Doodles";
+import { BunDoodle, CakeDoodle, SnowflakeDoodle } from "./Doodles";
 import Heart from "./Heart";
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <BunDoodle className="doodle d-foot-left" size={70} />
-      <CakeDoodle className="doodle d-foot-right" size={70} />
+      {site.christmas ? (
+        <>
+          <SnowflakeDoodle className="doodle d-foot-left" size={60} />
+          <SnowflakeDoodle className="doodle d-foot-right" size={60} />
+        </>
+      ) : (
+        <>
+          <BunDoodle className="doodle d-foot-left" size={70} />
+          <CakeDoodle className="doodle d-foot-right" size={70} />
+        </>
+      )}
 
       <p className="kontakt">Kontakt:</p>
       <p className="footer-contact">
@@ -24,6 +33,11 @@ export default function Footer() {
       </p>
 
       <div className="greetings">
+        {site.christmas && (
+          <p className="xmas-greeting">
+            God jul! · Среќен Божиќ! · Srećan Božić!
+          </p>
+        )}
         <p>
           Beställ i god tid inför alla dina firanden och speciella tillfällen! <Heart />
         </p>

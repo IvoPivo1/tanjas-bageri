@@ -1,6 +1,9 @@
 // All contact info and social links live here – edit this file to update them.
 
 export const site = {
+  // Christmas look: snow, the cookie band and the "Julkakor" section. Set to false after the holidays.
+  christmas: true,
+
   name: "Tanja's bageri",
   tagline: "Hemlagad balkanmat",
   intro: "Beställ i god tid inför alla dina firanden och speciella tillfällen!", // a red heart is added after it on the page

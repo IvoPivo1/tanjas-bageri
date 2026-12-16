@@ -10,11 +10,15 @@ import OrderForm from "./components/OrderForm";
 import Footer from "./components/Footer";
 import Reveal from "./components/Reveal";
 import InAppBanner from "./components/InAppBanner";
+import ChristmasSection from "./components/ChristmasSection";
+import Snow from "./components/Snow";
 import { BunDoodle, CakeDoodle, WheatDoodle } from "./components/Doodles";
+import { christmasBox } from "./data/christmas";
+import { site } from "./data/site";
 
 export type Cart = Record<string, number>;
 
-const allItems = menu.flatMap((c) => c.items);
+const allItems = [...(site.christmas ? [christmasBox] : []), ...menu.flatMap((c) => c.items)];
 
 const features = [
   { icon: <BunDoodle size={46} />, text: "Hembakat med kärlek" },
@@ -44,7 +48,8 @@ export default function App() {
 
   return (
     <>
-      <div className="paper">
+      {site.christmas && <Snow />}
+      <div className={`paper${site.christmas ? " christmas" : ""}`}>
         <InAppBanner />
         <Hero />
         <Marquee />
@@ -60,6 +65,8 @@ export default function App() {
               ))}
             </ul>
           </Reveal>
+
+          {site.christmas && <ChristmasSection cart={cart} onChange={changeQty} />}
 
           <section id="meny" className="section">
             <h2 className="section-title">Erbjudan / Ponuda</h2>

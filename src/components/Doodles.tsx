@@ -38,6 +38,41 @@ export const BunDoodle = ({ className, size = 80 }: Props) => (
   </svg>
 );
 
+export const TreeDoodle = ({ className, size = 80 }: Props) => (
+  <svg {...base(size, className)}>
+    <path d="M50 6 L53 13 L60 13 L54 17 L56 24 L50 20 L44 24 L46 17 L40 13 L47 13 Z" />
+    <path d="M50 26 L32 48 H42 L24 70 H36 L16 86 H84 L64 70 H76 L58 48 H68 Z" />
+    <path d="M44 86 V96 H56 V86" />
+    <circle cx="44" cy="52" r="2.5" />
+    <circle cx="58" cy="62" r="2.5" />
+    <circle cx="38" cy="76" r="2.5" />
+    <circle cx="62" cy="79" r="2.5" />
+    <path d="M36 62 C46 66 54 58 64 56" strokeDasharray="3 4" />
+  </svg>
+);
+
+export const StarDoodle = ({ className, size = 80 }: Props) => (
+  <svg {...base(size, className)}>
+    <path d="M50 8 C53 22 56 32 60 37 C68 38 80 38 92 39 C82 47 74 54 69 59 C72 70 75 80 77 92 C67 85 58 79 50 75 C42 79 33 85 23 92 C25 80 28 70 31 59 C26 54 18 47 8 39 C20 38 32 38 40 37 C44 32 47 22 50 8 Z" />
+    <path d="M50 44 L53 50 L50 56 L47 50 Z" />
+    <path d="M84 12 V22 M79 17 H89" />
+    <path d="M14 76 V84 M10 80 H18" />
+  </svg>
+);
+
+export const SnowflakeDoodle = ({ className, size = 80 }: Props) => (
+  <svg {...base(size, className)}>
+    {[0, 60, 120].map((r) => (
+      <g key={r} transform={`rotate(${r} 50 50)`}>
+        <path d="M50 8 V92" />
+        <path d="M42 16 L50 24 L58 16 M42 84 L50 76 L58 84" />
+        <path d="M44 32 L50 38 L56 32 M44 68 L50 62 L56 68" />
+      </g>
+    ))}
+    <circle cx="50" cy="50" r="5" />
+  </svg>
+);
+
 export const WheatDoodle = ({ className, size = 80 }: Props) => (
   <svg {...base(size, className)}>
     <path d="M50 96 V14" />
