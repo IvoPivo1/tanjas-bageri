@@ -1152,3 +1152,16 @@ main {
   max-width: none;
   margin-bottom: 14px;
 }
+
+/* ---------- Posno meni (fasting menu) ---------- */
+.posno .section-title {
+  color: var(--xmas-green);
+}
+
+.posno-subtitle {
+  text-align: center;
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  color: var(--brown);
+  margin: 2px 0 14px;
+}

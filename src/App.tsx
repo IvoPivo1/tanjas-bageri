@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { menu } from "./data/menu";
+import { menu, posnoMenu } from "./data/menu";
 import { gallery } from "./data/gallery";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
@@ -18,7 +18,11 @@ import { site } from "./data/site";
 
 export type Cart = Record<string, number>;
 
-const allItems = [...(site.christmas ? [christmasBox] : []), ...menu.flatMap((c) => c.items)];
+const allItems = [
+  ...(site.christmas ? [christmasBox] : []),
+  ...(site.posno ? posnoMenu.items : []),
+  ...menu.flatMap((c) => c.items),
+];
 
 const features = [
   { icon: <BunDoodle size={46} />, text: "Hembakat med kärlek" },
@@ -67,6 +71,16 @@ export default function App() {
           </Reveal>
 
           {site.christmas && <ChristmasSection cart={cart} onChange={changeQty} />}
+
+          {site.posno && (
+            <section id="posno" className="section posno">
+              <h2 className="section-title">Posno meni</h2>
+              <p className="posno-subtitle">Fastemeny</p>
+              <Reveal>
+                <MenuSection category={posnoMenu} cart={cart} onChange={changeQty} showTitle={false} />
+              </Reveal>
+            </section>
+          )}
 
           <section id="meny" className="section">
             <h2 className="section-title">Erbjudan / Ponuda</h2>

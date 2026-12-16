@@ -6,14 +6,17 @@ type Props = {
   category: MenuCategory;
   cart: Cart;
   onChange: (id: string, delta: number) => void;
+  showTitle?: boolean;
 };
 
-export default function MenuSection({ category, cart, onChange }: Props) {
+export default function MenuSection({ category, cart, onChange, showTitle = true }: Props) {
   return (
     <div className="category">
-      <h3 className="category-title">
-        {category.title}/{category.subtitle}:
-      </h3>
+      {showTitle && (
+        <h3 className="category-title">
+          {category.title}/{category.subtitle}:
+        </h3>
+      )}
       <ul className="items">
         {category.items.map((item) => (
           <li key={item.id} className={`item${cart[item.id] ? " selected" : ""}`}>

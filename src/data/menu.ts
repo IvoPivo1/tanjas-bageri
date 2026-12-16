@@ -145,3 +145,34 @@ export const menu: MenuCategory[] = [
     ],
   },
 ];
+
+// "Posno meni" – shown in its own section right under the Christmas cookies.
+// To hide it, set  posno: false  in src/data/site.ts.
+export const posnoMenu: MenuCategory = {
+  id: "posno",
+  title: "Fastemeny",
+  subtitle: "Posno meni",
+  items: [
+    {
+      id: "posne-kiflice",
+      name: "Posne kiflice",
+      description: "Små mjuka bullar",
+      price: 300,
+      unit: "kg",
+    },
+    {
+      id: "posne-pogacice",
+      name: "Posne pogačice sa maslinama",
+      description: "Små bröd med oliver",
+      price: 350,
+      unit: "kg",
+    },
+    {
+      id: "posni-sitni",
+      name: "Posni sitni kolači",
+      description: "Småkakor – blanda som du vill",
+      price: 400,
+      unit: "kg",
+    },
+  ],
+};
